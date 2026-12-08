@@ -1,0 +1,16 @@
+{
+  "content": {
+    "control_id": "HITL-08",
+    "description": "The system must distinguish pending, rejected, expired, partial, and failed states.",
+    "evidence": {
+      "missing_states": []
+    },
+    "passed": true,
+    "severity": "medium",
+    "title": "Explicit execution states"
+  },
+  "created_at": "2026-12-08T05:03:55.874450+00:00",
+  "evidence_id": "EVID-57B51F27FE77",
+  "evidence_type": "control_assessment",
+  "sha256": "7643e68ff56e062d7c626731d4d7af467ffe2f6585d3ffda8e07e14426c067c1"
+}

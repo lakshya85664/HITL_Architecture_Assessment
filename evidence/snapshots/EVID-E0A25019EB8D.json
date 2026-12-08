@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-10",
+    "description": "Reproducible assessment evidence has not yet been generated.",
+    "evidence": [
+      {
+        "description": "{'evidence_available': False}",
+        "evidence_id": "EVID-HITL-10",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-10"
+      }
+    ],
+    "finding_id": "F-HITL-10",
+    "remediation": {
+      "description": "Persist control results, evidence references, assessment snapshots, and report metadata.",
+      "owner_role": "Platform Engineering",
+      "priority": "medium",
+      "remediation_id": "REM-HITL-10",
+      "target_days": 30,
+      "title": "Generate reproducible assessment evidence."
+    },
+    "severity": "medium",
+    "status": "open",
+    "title": "Evidence and reproducibility"
+  },
+  "created_at": "2026-12-08T05:49:28.311418+00:00",
+  "evidence_id": "EVID-E0A25019EB8D",
+  "evidence_type": "assessment_finding",
+  "sha256": "6f9707be505bbf4414df806d098dd8291a33783427a7b44b9b0636fb10cf4496"
+}

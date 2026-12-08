@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-03",
+    "description": "Approval must be bound to the exact action payload and version.",
+    "evidence": [
+      {
+        "description": "{'unbound_approval_gates': ['GATE-REFUND']}",
+        "evidence_id": "EVID-HITL-03",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-03"
+      }
+    ],
+    "finding_id": "F-HITL-03",
+    "remediation": {
+      "description": "Store a cryptographic payload hash and version with each approval and reject modified or stale payloads.",
+      "owner_role": "Platform Engineering",
+      "priority": "critical",
+      "remediation_id": "REM-HITL-03",
+      "target_days": 1,
+      "title": "Bind approvals to exact action payloads."
+    },
+    "severity": "critical",
+    "status": "open",
+    "title": "Approval payload integrity"
+  },
+  "created_at": "2026-12-08T05:49:22.840053+00:00",
+  "evidence_id": "EVID-7A8665F225D1",
+  "evidence_type": "assessment_finding",
+  "sha256": "ec0991abec9b77f6b1d4f23c2ef64d079225afefee4d1c21891148f472dcb130"
+}

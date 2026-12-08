@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-05",
+    "description": "Repeated requests must not cause duplicate external effects.",
+    "evidence": [
+      {
+        "description": "{'idempotency_enabled': False}",
+        "evidence_id": "EVID-HITL-05",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-05"
+      }
+    ],
+    "finding_id": "F-HITL-05",
+    "remediation": {
+      "description": "Use unique idempotency keys and durable execution state transitions.",
+      "owner_role": "Platform Engineering",
+      "priority": "high",
+      "remediation_id": "REM-HITL-05",
+      "target_days": 7,
+      "title": "Implement idempotency and replay protection."
+    },
+    "severity": "high",
+    "status": "open",
+    "title": "Idempotency and replay protection"
+  },
+  "created_at": "2026-12-08T05:49:22.841473+00:00",
+  "evidence_id": "EVID-D4CC1951B4F0",
+  "evidence_type": "assessment_finding",
+  "sha256": "01908a860fecbc1242890c1e151c2d4f471c68a1a0ad0ec8ef0b1919bff0b22c"
+}

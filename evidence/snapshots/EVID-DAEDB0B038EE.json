@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-09",
+    "description": "Recovery and escalation behavior has not yet been evidenced.",
+    "evidence": [
+      {
+        "description": "{'evidence_available': False}",
+        "evidence_id": "EVID-HITL-09",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-09"
+      }
+    ],
+    "finding_id": "F-HITL-09",
+    "remediation": {
+      "description": "Add safe recovery behavior for interrupted workflows and escalation for unresolved approvals.",
+      "owner_role": "Platform Engineering",
+      "priority": "high",
+      "remediation_id": "REM-HITL-09",
+      "target_days": 7,
+      "title": "Implement recovery and escalation procedures."
+    },
+    "severity": "high",
+    "status": "open",
+    "title": "Recovery and escalation"
+  },
+  "created_at": "2026-12-08T05:49:27.157330+00:00",
+  "evidence_id": "EVID-DAEDB0B038EE",
+  "evidence_type": "assessment_finding",
+  "sha256": "4fa20c0b5750826829166a3a50980a8c0cb1ae207727681a259b6d8167850ede"
+}

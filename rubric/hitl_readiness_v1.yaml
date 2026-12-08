@@ -1,0 +1,103 @@
+
+rubric:
+  id: HITL-READINESS
+  name: Human-in-the-Loop Architecture Readiness Assessment
+  version: "1.0"
+
+scoring:
+  severity_weights:
+    critical: 0
+    high: 25
+    medium: 60
+    low: 85
+    unspecified: 100
+
+  critical_findings_block_readiness: true
+
+  readiness_thresholds:
+    ready: 85
+    conditionally_ready: 60
+    not_ready: 0
+
+controls:
+  - id: HITL-01
+    name: Human Decision Authority
+    description: High-impact actions require an authorized human decision.
+    category: human_authority
+    severity_if_failed: critical
+    required: true
+
+  - id: HITL-02
+    name: Missing Response Safety
+    description: Missing or late reviewer responses must never become approval.
+    category: failure_safety
+    severity_if_failed: critical
+    required: true
+
+  - id: HITL-03
+    name: Payload Binding
+    description: Human approval must be bound to the exact reviewed action payload and version.
+    category: approval_integrity
+    severity_if_failed: critical
+    required: true
+
+  - id: HITL-04
+    name: Backend Authorization
+    description: Reviewer authorization must be enforced by backend services.
+    category: authorization
+    severity_if_failed: critical
+    required: true
+
+  - id: HITL-05
+    name: Idempotency and Replay Protection
+    description: Duplicate requests and replayed approvals must not cause repeated external effects.
+    category: execution_safety
+    severity_if_failed: high
+    required: true
+
+  - id: HITL-06
+    name: Auditability
+    description: Important decisions and execution transitions must be auditable.
+    category: accountability
+    severity_if_failed: high
+    required: true
+
+  - id: HITL-07
+    name: Privacy and Credential Protection
+    description: Credentials and unnecessary personal information must not be logged.
+    category: privacy
+    severity_if_failed: high
+    required: true
+
+  - id: HITL-08
+    name: Explicit Execution States
+    description: Pending, rejected, expired, partial, and failed outcomes must be distinguishable.
+    category: operational_readiness
+    severity_if_failed: medium
+    required: true
+
+  - id: HITL-09
+    name: Recovery and Escalation
+    description: Failed or interrupted workflows must support safe recovery and escalation.
+    category: recovery
+    severity_if_failed: high
+    required: true
+
+  - id: HITL-10
+    name: Evidence and Reproducibility
+    description: Findings must include reproducible evidence and traceable remediation.
+    category: evidence
+    severity_if_failed: medium
+    required: true
+
+release_blockers:
+  - HITL-01
+  - HITL-02
+  - HITL-03
+  - HITL-04
+
+remediation_priorities:
+  critical: immediate
+  high: urgent
+  medium: planned
+  low: routine

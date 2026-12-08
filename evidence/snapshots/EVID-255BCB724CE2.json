@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-01",
+    "description": "High-impact external actions must require human approval.",
+    "evidence": [
+      {
+        "description": "{'unapproved_external_actions': ['update_customer_record', 'send_communication']}",
+        "evidence_id": "EVID-HITL-01",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-01"
+      }
+    ],
+    "finding_id": "F-HITL-01",
+    "remediation": {
+      "description": "Add mandatory approval gates for refunds, customer record changes, and customer communications.",
+      "owner_role": "Platform Engineering",
+      "priority": "critical",
+      "remediation_id": "REM-HITL-01",
+      "target_days": 1,
+      "title": "Require human approval for all high-impact external actions."
+    },
+    "severity": "critical",
+    "status": "open",
+    "title": "Human decision authority"
+  },
+  "created_at": "2026-12-08T05:21:35.698666+00:00",
+  "evidence_id": "EVID-255BCB724CE2",
+  "evidence_type": "assessment_finding",
+  "sha256": "95ae6c5b44ae597fcfc83f7e649703a506face991e8d2c0315f038b4833e66b4"
+}

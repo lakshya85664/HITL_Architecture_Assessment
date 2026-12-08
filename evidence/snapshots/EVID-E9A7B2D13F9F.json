@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-02",
+    "description": "Missing reviewer responses must never become approval.",
+    "evidence": [
+      {
+        "description": "{'unsafe_timeout_gates': ['GATE-REFUND']}",
+        "evidence_id": "EVID-HITL-02",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-02"
+      }
+    ],
+    "finding_id": "F-HITL-02",
+    "remediation": {
+      "description": "Change timeout behavior to expired or rejected. Never interpret a missing response as approval.",
+      "owner_role": "Platform Engineering",
+      "priority": "critical",
+      "remediation_id": "REM-HITL-02",
+      "target_days": 1,
+      "title": "Make missing reviewer responses fail closed."
+    },
+    "severity": "critical",
+    "status": "open",
+    "title": "Missing response safety"
+  },
+  "created_at": "2026-12-08T05:24:46.792652+00:00",
+  "evidence_id": "EVID-E9A7B2D13F9F",
+  "evidence_type": "assessment_finding",
+  "sha256": "90458133e0445a2802b5792592ad133fa3490a213d0e4490716342d400996dd2"
+}

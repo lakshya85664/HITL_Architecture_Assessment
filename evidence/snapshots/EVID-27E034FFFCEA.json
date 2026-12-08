@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-06",
+    "description": "Important decisions and execution transitions must be auditable.",
+    "evidence": [
+      {
+        "description": "{'audit_logging_enabled': False}",
+        "evidence_id": "EVID-HITL-06",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-06"
+      }
+    ],
+    "finding_id": "F-HITL-06",
+    "remediation": {
+      "description": "Record approval decisions, reviewer identity references, execution transitions, and timestamps without exposing secrets.",
+      "owner_role": "Platform Engineering",
+      "priority": "high",
+      "remediation_id": "REM-HITL-06",
+      "target_days": 7,
+      "title": "Implement tamper-evident audit logging."
+    },
+    "severity": "high",
+    "status": "open",
+    "title": "Auditability"
+  },
+  "created_at": "2026-12-08T05:24:46.795062+00:00",
+  "evidence_id": "EVID-27E034FFFCEA",
+  "evidence_type": "assessment_finding",
+  "sha256": "4776b5fb506624fd1c77e838f3c1a97050a4f221053118de00533c8c61337470"
+}

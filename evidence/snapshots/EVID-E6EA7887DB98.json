@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-04",
+    "description": "Reviewer authorization must be enforced by backend services.",
+    "evidence": [
+      {
+        "description": "{'unauthorized_gates': ['GATE-REFUND']}",
+        "evidence_id": "EVID-HITL-04",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-04"
+      }
+    ],
+    "finding_id": "F-HITL-04",
+    "remediation": {
+      "description": "Verify reviewer identity, role, and permission before accepting an approval decision.",
+      "owner_role": "Platform Engineering",
+      "priority": "critical",
+      "remediation_id": "REM-HITL-04",
+      "target_days": 1,
+      "title": "Enforce reviewer authorization in backend services."
+    },
+    "severity": "critical",
+    "status": "open",
+    "title": "Backend reviewer authorization"
+  },
+  "created_at": "2026-12-08T05:49:28.379039+00:00",
+  "evidence_id": "EVID-E6EA7887DB98",
+  "evidence_type": "assessment_finding",
+  "sha256": "1d787a543dabcf4b725ade9081db4c6842eaa07e38177f6abeffe8197d6729be"
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hitl-architecture-assessment"
+version = "1.0.0"
+description = "Human-in-the-Loop Architecture Readiness Assessment"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.14.4",
+    "PyYAML==6.0.4",
+    "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+dashboard = ["streamlit==1.68.0", "pandas==3.1.2"]
+reports = ["reportlab"]
+
+[project.scripts]
+hitl-assessment = "hitl_assessment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

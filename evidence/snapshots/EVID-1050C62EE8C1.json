@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-08",
+    "description": "The system must distinguish pending, rejected, expired, partial, and failed states.",
+    "evidence": [
+      {
+        "description": "{'required_states': ['expired', 'failed', 'partial', 'pending', 'rejected'], 'implemented_states': ['expired', 'pending', 'rejected'], 'missing_states': ['failed', 'partial']}",
+        "evidence_id": "EVID-HITL-08",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-08"
+      }
+    ],
+    "finding_id": "F-HITL-08",
+    "remediation": {
+      "description": "Demonstrate distinct pending, rejected, expired, partial, and failed states in the target architecture.",
+      "owner_role": "Platform Engineering",
+      "priority": "medium",
+      "remediation_id": "REM-HITL-08",
+      "target_days": 30,
+      "title": "Verify explicit execution state handling."
+    },
+    "severity": "medium",
+    "status": "open",
+    "title": "Explicit execution states"
+  },
+  "created_at": "2026-12-08T05:26:47.040653+00:00",
+  "evidence_id": "EVID-1050C62EE8C1",
+  "evidence_type": "assessment_finding",
+  "sha256": "ce198112130c2bf80e893d2ff866070bbd348ba0ac84164797ad2ae10cc4925a"
+}

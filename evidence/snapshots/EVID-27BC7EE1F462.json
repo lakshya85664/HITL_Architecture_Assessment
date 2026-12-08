@@ -1,0 +1,18 @@
+{
+  "content": {
+    "control_id": "HITL-03",
+    "description": "Approval must be bound to the exact action payload and version.",
+    "evidence": {
+      "unbound_approval_gates": [
+        "GATE-REFUND"
+      ]
+    },
+    "passed": false,
+    "severity": "critical",
+    "title": "Approval payload integrity"
+  },
+  "created_at": "2026-12-08T05:49:22.829531+00:00",
+  "evidence_id": "EVID-27BC7EE1F462",
+  "evidence_type": "control_assessment",
+  "sha256": "4662b511ff315f85881a5e49ee5217464f692138884c9826b886dfb22fb15598"
+}

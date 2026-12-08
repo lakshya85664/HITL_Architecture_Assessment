@@ -1,0 +1,30 @@
+{
+  "content": {
+    "control_id": "HITL-07",
+    "description": "Credentials must be redacted and unnecessary personal data minimized.",
+    "evidence": [
+      {
+        "description": "{'credential_redaction_enabled': False, 'personal_data_minimization_enabled': False}",
+        "evidence_id": "EVID-HITL-07",
+        "evidence_type": "architecture_inspection",
+        "location": "examples/support_agent_architecture.json#HITL-07"
+      }
+    ],
+    "finding_id": "F-HITL-07",
+    "remediation": {
+      "description": "Redact credentials and minimize personal data in logs and evidence.",
+      "owner_role": "Platform Engineering",
+      "priority": "high",
+      "remediation_id": "REM-HITL-07",
+      "target_days": 7,
+      "title": "Strengthen privacy and credential protection."
+    },
+    "severity": "high",
+    "status": "open",
+    "title": "Privacy and credential protection"
+  },
+  "created_at": "2026-12-08T05:59:35.876596+00:00",
+  "evidence_id": "EVID-C093B95D9DB2",
+  "evidence_type": "assessment_finding",
+  "sha256": "65e7e0f9941745161dbc94ab8dc83f190112a8b06ea4aa22d1b24436aa3ce316"
+}

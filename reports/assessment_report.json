@@ -1,0 +1,41 @@
+{
+  "assessment_id": "ASSESS-594458DAED01",
+  "architecture_id": "SUPPORT-AGENT-001",
+  "score": 22.0,
+  "readiness_status": "not_ready",
+  "total_controls": 10,
+  "passed_controls": 0,
+  "failed_controls": 10,
+  "total_findings": 10,
+  "critical_blockers": [
+    "F-HITL-01",
+    "F-HITL-02",
+    "F-HITL-03",
+    "F-HITL-04"
+  ],
+  "control_evidence": [
+    "EVID-6EF55B6584D2",
+    "EVID-39F9203D6D9A",
+    "EVID-56DD0E7363BC",
+    "EVID-4E64C2A24129",
+    "EVID-8F4BF7F76295",
+    "EVID-D0098235677D",
+    "EVID-7F6DD67F9020",
+    "EVID-01CFC411F9AF",
+    "EVID-F6D92FA31F7E",
+    "EVID-CABE6AB5728A"
+  ],
+  "finding_evidence": [
+    "EVID-2CC2078261D0",
+    "EVID-3D53A3D9D50D",
+    "EVID-9FAF293E3752",
+    "EVID-C6E80402EB84",
+    "EVID-E339761389C3",
+    "EVID-06119B06174C",
+    "EVID-9ECE85C5CE91",
+    "EVID-1042878C85FF",
+    "EVID-922BE5A808B5",
+    "EVID-48D6081FD310"
+  ],
+  "snapshot_evidence": "EVID-EB97CED6DA8D"
+}

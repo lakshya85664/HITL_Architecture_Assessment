@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-08T05:56:12.037157+00:00",
+  "assessment_id": "ASSESS-410C33C11D31",
+  "architecture_id": "SUPPORT-AGENT-001",
+  "score": 22.0,
+  "readiness_status": "not_ready",
+  "controls_reviewed": 10,
+  "controls_passed": 0,
+  "controls_failed": 10,
+  "findings_count": 10,
+  "critical_blockers_count": 4,
+  "evidence_records_created_for_assessment": 21,
+  "evidence_records_verified": 21,
+  "audit_integrity": "valid",
+  "audit_events": 1
+}

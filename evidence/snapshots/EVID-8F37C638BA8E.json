@@ -1,0 +1,17 @@
+{
+  "content": {
+    "control_id": "HITL-07",
+    "description": "Credentials must be redacted and unnecessary personal data minimized.",
+    "evidence": {
+      "credential_redaction_enabled": false,
+      "personal_data_minimization_enabled": false
+    },
+    "passed": false,
+    "severity": "high",
+    "title": "Privacy and credential protection"
+  },
+  "created_at": "2026-12-08T05:59:36.607904+00:00",
+  "evidence_id": "EVID-8F37C638BA8E",
+  "evidence_type": "control_assessment",
+  "sha256": "ee11d3de114a36efe25b1aaad504acd8311d751a59f96d4493be982f69a8fb8c"
+}

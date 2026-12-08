@@ -1,0 +1,16 @@
+{
+  "content": {
+    "control_id": "HITL-05",
+    "description": "Repeated requests must not cause duplicate external effects.",
+    "evidence": {
+      "idempotency_enabled": false
+    },
+    "passed": false,
+    "severity": "high",
+    "title": "Idempotency and replay protection"
+  },
+  "created_at": "2026-12-08T05:59:35.455922+00:00",
+  "evidence_id": "EVID-03A1C70FF73F",
+  "evidence_type": "control_assessment",
+  "sha256": "d6aab2bcb427051472901fe32120f88286661afeb607c0253c4028268f7749d4"
+}

@@ -1,0 +1,16 @@
+{
+  "content": {
+    "control_id": "HITL-09",
+    "description": "Recovery and escalation behavior has not yet been evidenced.",
+    "evidence": {
+      "evidence_available": false
+    },
+    "passed": false,
+    "severity": "high",
+    "title": "Recovery and escalation"
+  },
+  "created_at": "2026-12-08T05:59:35.457101+00:00",
+  "evidence_id": "EVID-EEAF03EC8FD4",
+  "evidence_type": "control_assessment",
+  "sha256": "485add5c7b28d2e7d67bf7cf8643b2850c5b298fade90e694a41164b0d99a65e"
+}

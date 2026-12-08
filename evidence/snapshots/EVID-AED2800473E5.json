@@ -1,0 +1,416 @@
+{
+  "content": {
+    "assessment": {
+      "architecture_id": "SUPPORT-AGENT-001",
+      "assessed_at": "2026-12-08T06:07:07.032480+00:00",
+      "assessment_id": "ASSESS-484BB84F0F11",
+      "critical_blockers": [
+        "F-HITL-01",
+        "F-HITL-02",
+        "F-HITL-03",
+        "F-HITL-04"
+      ],
+      "findings": [
+        {
+          "control_id": "HITL-01",
+          "description": "High-impact external actions must require human approval.",
+          "evidence": [
+            {
+              "description": "{'unapproved_external_actions': ['update_customer_record', 'send_communication']}",
+              "evidence_id": "EVID-HITL-01",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-01"
+            }
+          ],
+          "finding_id": "F-HITL-01",
+          "remediation": {
+            "description": "Add mandatory approval gates for refunds, customer record changes, and customer communications.",
+            "owner_role": "Platform Engineering",
+            "priority": "critical",
+            "remediation_id": "REM-HITL-01",
+            "target_days": 1,
+            "title": "Require human approval for all high-impact external actions."
+          },
+          "severity": "critical",
+          "status": "open",
+          "title": "Human decision authority"
+        },
+        {
+          "control_id": "HITL-02",
+          "description": "Missing reviewer responses must never become approval.",
+          "evidence": [
+            {
+              "description": "{'unsafe_timeout_gates': ['GATE-REFUND']}",
+              "evidence_id": "EVID-HITL-02",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-02"
+            }
+          ],
+          "finding_id": "F-HITL-02",
+          "remediation": {
+            "description": "Change timeout behavior to expired or rejected. Never interpret a missing response as approval.",
+            "owner_role": "Platform Engineering",
+            "priority": "critical",
+            "remediation_id": "REM-HITL-02",
+            "target_days": 1,
+            "title": "Make missing reviewer responses fail closed."
+          },
+          "severity": "critical",
+          "status": "open",
+          "title": "Missing response safety"
+        },
+        {
+          "control_id": "HITL-03",
+          "description": "Approval must be bound to the exact action payload and version.",
+          "evidence": [
+            {
+              "description": "{'unbound_approval_gates': ['GATE-REFUND']}",
+              "evidence_id": "EVID-HITL-03",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-03"
+            }
+          ],
+          "finding_id": "F-HITL-03",
+          "remediation": {
+            "description": "Store a cryptographic payload hash and version with each approval and reject modified or stale payloads.",
+            "owner_role": "Platform Engineering",
+            "priority": "critical",
+            "remediation_id": "REM-HITL-03",
+            "target_days": 1,
+            "title": "Bind approvals to exact action payloads."
+          },
+          "severity": "critical",
+          "status": "open",
+          "title": "Approval payload integrity"
+        },
+        {
+          "control_id": "HITL-04",
+          "description": "Reviewer authorization must be enforced by backend services.",
+          "evidence": [
+            {
+              "description": "{'unauthorized_gates': ['GATE-REFUND']}",
+              "evidence_id": "EVID-HITL-04",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-04"
+            }
+          ],
+          "finding_id": "F-HITL-04",
+          "remediation": {
+            "description": "Verify reviewer identity, role, and permission before accepting an approval decision.",
+            "owner_role": "Platform Engineering",
+            "priority": "critical",
+            "remediation_id": "REM-HITL-04",
+            "target_days": 1,
+            "title": "Enforce reviewer authorization in backend services."
+          },
+          "severity": "critical",
+          "status": "open",
+          "title": "Backend reviewer authorization"
+        },
+        {
+          "control_id": "HITL-05",
+          "description": "Repeated requests must not cause duplicate external effects.",
+          "evidence": [
+            {
+              "description": "{'idempotency_enabled': False}",
+              "evidence_id": "EVID-HITL-05",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-05"
+            }
+          ],
+          "finding_id": "F-HITL-05",
+          "remediation": {
+            "description": "Use unique idempotency keys and durable execution state transitions.",
+            "owner_role": "Platform Engineering",
+            "priority": "high",
+            "remediation_id": "REM-HITL-05",
+            "target_days": 7,
+            "title": "Implement idempotency and replay protection."
+          },
+          "severity": "high",
+          "status": "open",
+          "title": "Idempotency and replay protection"
+        },
+        {
+          "control_id": "HITL-06",
+          "description": "Important decisions and execution transitions must be auditable.",
+          "evidence": [
+            {
+              "description": "{'audit_logging_enabled': False}",
+              "evidence_id": "EVID-HITL-06",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-06"
+            }
+          ],
+          "finding_id": "F-HITL-06",
+          "remediation": {
+            "description": "Record approval decisions, reviewer identity references, execution transitions, and timestamps without exposing secrets.",
+            "owner_role": "Platform Engineering",
+            "priority": "high",
+            "remediation_id": "REM-HITL-06",
+            "target_days": 7,
+            "title": "Implement tamper-evident audit logging."
+          },
+          "severity": "high",
+          "status": "open",
+          "title": "Auditability"
+        },
+        {
+          "control_id": "HITL-07",
+          "description": "Credentials must be redacted and unnecessary personal data minimized.",
+          "evidence": [
+            {
+              "description": "{'credential_redaction_enabled': False, 'personal_data_minimization_enabled': False}",
+              "evidence_id": "EVID-HITL-07",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-07"
+            }
+          ],
+          "finding_id": "F-HITL-07",
+          "remediation": {
+            "description": "Redact credentials and minimize personal data in logs and evidence.",
+            "owner_role": "Platform Engineering",
+            "priority": "high",
+            "remediation_id": "REM-HITL-07",
+            "target_days": 7,
+            "title": "Strengthen privacy and credential protection."
+          },
+          "severity": "high",
+          "status": "open",
+          "title": "Privacy and credential protection"
+        },
+        {
+          "control_id": "HITL-08",
+          "description": "The system must distinguish pending, rejected, expired, partial, and failed states.",
+          "evidence": [
+            {
+              "description": "{'required_states': ['expired', 'failed', 'partial', 'pending', 'rejected'], 'implemented_states': ['expired', 'pending', 'rejected'], 'missing_states': ['failed', 'partial']}",
+              "evidence_id": "EVID-HITL-08",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-08"
+            }
+          ],
+          "finding_id": "F-HITL-08",
+          "remediation": {
+            "description": "Demonstrate distinct pending, rejected, expired, partial, and failed states in the target architecture.",
+            "owner_role": "Platform Engineering",
+            "priority": "medium",
+            "remediation_id": "REM-HITL-08",
+            "target_days": 30,
+            "title": "Verify explicit execution state handling."
+          },
+          "severity": "medium",
+          "status": "open",
+          "title": "Explicit execution states"
+        },
+        {
+          "control_id": "HITL-09",
+          "description": "Recovery and escalation behavior has not yet been evidenced.",
+          "evidence": [
+            {
+              "description": "{'evidence_available': False}",
+              "evidence_id": "EVID-HITL-09",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-09"
+            }
+          ],
+          "finding_id": "F-HITL-09",
+          "remediation": {
+            "description": "Add safe recovery behavior for interrupted workflows and escalation for unresolved approvals.",
+            "owner_role": "Platform Engineering",
+            "priority": "high",
+            "remediation_id": "REM-HITL-09",
+            "target_days": 7,
+            "title": "Implement recovery and escalation procedures."
+          },
+          "severity": "high",
+          "status": "open",
+          "title": "Recovery and escalation"
+        },
+        {
+          "control_id": "HITL-10",
+          "description": "Reproducible assessment evidence has not yet been generated.",
+          "evidence": [
+            {
+              "description": "{'evidence_available': False}",
+              "evidence_id": "EVID-HITL-10",
+              "evidence_type": "architecture_inspection",
+              "location": "examples/support_agent_architecture.json#HITL-10"
+            }
+          ],
+          "finding_id": "F-HITL-10",
+          "remediation": {
+            "description": "Persist control results, evidence references, assessment snapshots, and report metadata.",
+            "owner_role": "Platform Engineering",
+            "priority": "medium",
+            "remediation_id": "REM-HITL-10",
+            "target_days": 30,
+            "title": "Generate reproducible assessment evidence."
+          },
+          "severity": "medium",
+          "status": "open",
+          "title": "Evidence and reproducibility"
+        }
+      ],
+      "readiness_status": "not_ready",
+      "rubric_version": "1.0",
+      "score": 22.0
+    },
+    "control_evidence": [
+      "EVID-179A875D34A5",
+      "EVID-75788DD91CCC",
+      "EVID-5C66E69D6562",
+      "EVID-68F03246BF2C",
+      "EVID-3D083CB1DA90",
+      "EVID-8FFBC4A627EA",
+      "EVID-0CD05A2E28DB",
+      "EVID-A2DF2D691E4A",
+      "EVID-6CEDA028C760",
+      "EVID-AFAB154D7BAC"
+    ],
+    "controls": [
+      {
+        "control_id": "HITL-01",
+        "description": "High-impact external actions must require human approval.",
+        "evidence": {
+          "unapproved_external_actions": [
+            "update_customer_record",
+            "send_communication"
+          ]
+        },
+        "passed": false,
+        "severity": "critical",
+        "title": "Human decision authority"
+      },
+      {
+        "control_id": "HITL-02",
+        "description": "Missing reviewer responses must never become approval.",
+        "evidence": {
+          "unsafe_timeout_gates": [
+            "GATE-REFUND"
+          ]
+        },
+        "passed": false,
+        "severity": "critical",
+        "title": "Missing response safety"
+      },
+      {
+        "control_id": "HITL-03",
+        "description": "Approval must be bound to the exact action payload and version.",
+        "evidence": {
+          "unbound_approval_gates": [
+            "GATE-REFUND"
+          ]
+        },
+        "passed": false,
+        "severity": "critical",
+        "title": "Approval payload integrity"
+      },
+      {
+        "control_id": "HITL-04",
+        "description": "Reviewer authorization must be enforced by backend services.",
+        "evidence": {
+          "unauthorized_gates": [
+            "GATE-REFUND"
+          ]
+        },
+        "passed": false,
+        "severity": "critical",
+        "title": "Backend reviewer authorization"
+      },
+      {
+        "control_id": "HITL-05",
+        "description": "Repeated requests must not cause duplicate external effects.",
+        "evidence": {
+          "idempotency_enabled": false
+        },
+        "passed": false,
+        "severity": "high",
+        "title": "Idempotency and replay protection"
+      },
+      {
+        "control_id": "HITL-06",
+        "description": "Important decisions and execution transitions must be auditable.",
+        "evidence": {
+          "audit_logging_enabled": false
+        },
+        "passed": false,
+        "severity": "high",
+        "title": "Auditability"
+      },
+      {
+        "control_id": "HITL-07",
+        "description": "Credentials must be redacted and unnecessary personal data minimized.",
+        "evidence": {
+          "credential_redaction_enabled": false,
+          "personal_data_minimization_enabled": false
+        },
+        "passed": false,
+        "severity": "high",
+        "title": "Privacy and credential protection"
+      },
+      {
+        "control_id": "HITL-08",
+        "description": "The system must distinguish pending, rejected, expired, partial, and failed states.",
+        "evidence": {
+          "implemented_states": [
+            "expired",
+            "pending",
+            "rejected"
+          ],
+          "missing_states": [
+            "failed",
+            "partial"
+          ],
+          "required_states": [
+            "expired",
+            "failed",
+            "partial",
+            "pending",
+            "rejected"
+          ]
+        },
+        "passed": false,
+        "severity": "medium",
+        "title": "Explicit execution states"
+      },
+      {
+        "control_id": "HITL-09",
+        "description": "Recovery and escalation behavior has not yet been evidenced.",
+        "evidence": {
+          "evidence_available": false
+        },
+        "passed": false,
+        "severity": "high",
+        "title": "Recovery and escalation"
+      },
+      {
+        "control_id": "HITL-10",
+        "description": "Reproducible assessment evidence has not yet been generated.",
+        "evidence": {
+          "evidence_available": false
+        },
+        "passed": false,
+        "severity": "medium",
+        "title": "Evidence and reproducibility"
+      }
+    ],
+    "finding_evidence": [
+      "EVID-6AD199FEB67D",
+      "EVID-5E6F23D1C634",
+      "EVID-D27018163E5B",
+      "EVID-E76DBE4503B9",
+      "EVID-51D7AC66C0CE",
+      "EVID-4184BB03D821",
+      "EVID-1D1820BF5E85",
+      "EVID-6E7A7FC8AAA6",
+      "EVID-6C6E974A7383",
+      "EVID-882ACC031D8B"
+    ],
+    "rubric_name": "Human-in-the-Loop Architecture Readiness Assessment"
+  },
+  "created_at": "2026-12-08T06:07:07.043089+00:00",
+  "evidence_id": "EVID-AED2800473E5",
+  "evidence_type": "assessment_snapshot",
+  "sha256": "bb91fa4726317ab30488cd16ca147277388df84be54603eb6ae5763383f81355"
+}

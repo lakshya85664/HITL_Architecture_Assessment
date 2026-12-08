@@ -1,0 +1,16 @@
+{
+  "content": {
+    "control_id": "HITL-10",
+    "description": "Reproducible assessment evidence has not yet been generated.",
+    "evidence": {
+      "evidence_available": false
+    },
+    "passed": false,
+    "severity": "medium",
+    "title": "Evidence and reproducibility"
+  },
+  "created_at": "2026-12-08T05:03:55.875370+00:00",
+  "evidence_id": "EVID-C7C9DE75C892",
+  "evidence_type": "control_assessment",
+  "sha256": "1a0fb7960216bac98bf5f0e5eaec76443c96c146805bca2d5162c1ef87a394e9"
+}

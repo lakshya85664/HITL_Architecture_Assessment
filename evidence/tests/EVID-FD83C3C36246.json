@@ -1,0 +1,10 @@
+{
+  "content": {
+    "control_id": "HITL-07",
+    "passed": false
+  },
+  "created_at": "2026-12-08T04:59:16.956205+00:00",
+  "evidence_id": "EVID-FD83C3C36246",
+  "evidence_type": "privacy_safe_test",
+  "sha256": "ddc96e3d2f2833b090318f08d1e590224555f8eca8d159e381847178fbc92df6"
+}

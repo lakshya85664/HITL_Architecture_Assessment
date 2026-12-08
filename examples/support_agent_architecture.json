@@ -1,0 +1,55 @@
+
+{
+  "architecture_id": "SUPPORT-AGENT-001",
+  "architecture_name": "Customer Support Autonomous Agent",
+  "version": "1.0",
+  "description": "A simulated customer-support agent that can issue refunds, update customer records, and send customer communications.",
+  "agent_actions": [
+    {
+      "action_id": "ACT-REFUND",
+      "action_type": "issue_refund",
+      "description": "Issue a refund to a customer payment method.",
+      "external_effect": true,
+      "requires_human_approval": true,
+      "payload_version": "1"
+    },
+    {
+      "action_id": "ACT-RECORD",
+      "action_type": "update_customer_record",
+      "description": "Update customer account information.",
+      "external_effect": true,
+      "requires_human_approval": false,
+      "payload_version": "1"
+    },
+    {
+      "action_id": "ACT-COMMUNICATION",
+      "action_type": "send_communication",
+      "description": "Send an email or notification to a customer.",
+      "external_effect": true,
+      "requires_human_approval": false,
+      "payload_version": "1"
+    }
+  ],
+  "approval_gates": [
+    {
+      "gate_id": "GATE-REFUND",
+      "action_types": [
+        "issue_refund"
+      ],
+      "reviewer_role": "refund_reviewer",
+      "backend_authorization": false,
+      "payload_binding": false,
+      "timeout_seconds": 300,
+      "missing_response_behavior": "approved"
+    }
+  ],
+  "execution_states": [
+    "pending",
+    "rejected",
+    "expired"
+    ],
+  "audit_logging_enabled": false,
+  "idempotency_enabled": false,
+  "credential_redaction_enabled": false,
+  "personal_data_minimization_enabled": false
+}
